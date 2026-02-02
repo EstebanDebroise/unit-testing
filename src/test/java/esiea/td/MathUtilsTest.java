@@ -25,16 +25,124 @@ public class MathUtilsTest{
         // Assert
         assertEquals(cSharpSum, ourSum);
     }
-
-    @Test
-    public void Zero_MinusPositiveNumber_NegatesIt(){
+    @ParameterizedTest
+    @CsvSource({
+        "2.5, 4.5",
+        "0.0, 0.0",
+        "-3.5, -6.5",
+        "-4.0, 0.0"
+    })
+    public void Floats_AdditionResults_AreCorrect(float firstValue, float secondValue){
         // Arrange
-        final int positiveNumber = 8;
+        float cSharpSum = firstValue + secondValue;
+        // Act
+        float ourSum = MathUtils.Add(firstValue, secondValue);
+        // Assert
+        assertEquals(cSharpSum, ourSum);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "5, 3",
+        "0, 0",
+        "-2, -6",
+        "-4, 0"
+    })
+    public void Int_SubtractionResults_AreCorrect(int firstValue, int secondValue){
+        // Arrange
+        int cSharpDifference = firstValue - secondValue;
+        // Act
+        int ourDifference = MathUtils.Subtract(firstValue, secondValue);
+        // Assert
+        assertEquals(cSharpDifference, ourDifference);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "5.5, 2.5",
+        "0.0, 0.0",
+        "-3.5, -6.5",
+        "-4.0, 0.0"
+    })
+    public void Float_SubtractionResults_AreCorrect(float firstValue, float secondValue){
+        // Arrange
+        float cSharpDifference = firstValue - secondValue;
+        // Act
+        float ourDifference = MathUtils.Subtract(firstValue, secondValue);
+        // Assert
+        assertEquals(cSharpDifference, ourDifference);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "3, 4",
+        "0, 5",
+        "-2, -6",
+        "-4, 0"
+    })
+    public void Int_MultiplicationResults_AreCorrect(int firstValue, int secondValue){
+        // Arrange
+        int cSharpProduct = firstValue * secondValue;
+        // Act
+        int ourProduct = MathUtils.Multiply(firstValue, secondValue);
+        // Assert
+        assertEquals(cSharpProduct, ourProduct);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "3.5, 2.0",
+        "0.0, 0.0",
+        "-3.5, -6.5",
+        "-4.0, 0.0"
+    })
+    public void Float_MultiplicationResults_AreCorrect(float firstValue, float secondValue){
+        // Arrange
+        float cSharpProduct = firstValue * secondValue;
+        // Act
+        float ourProduct = MathUtils.Multiply(firstValue, secondValue);
+        // Assert
+        assertEquals(cSharpProduct, ourProduct);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "15, 3",
+        "10, 2",
+        "-20, -4",
+        "-8, 2"
+    })
+    public void Int_DivisionResults_AreCorrect(int firstValue, int secondValue){
+        // Arrange
+        float cSharpQuotient = (float) firstValue / secondValue;
+        // Act
+        float ourQuotient = MathUtils.Divide(firstValue, secondValue);
+        // Assert
+        assertEquals(cSharpQuotient, ourQuotient);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "7.5, 2.5"
+    })
+    public void Float_DivisionResults_AreCorrect(float firstValue, float secondValue){
+        // Arrange
+        float cSharpQuotient = firstValue / secondValue;
 
         // Act
-        int negativeValue = MathUtils.Subtract(0, positiveNumber);
+        float ourQuotient = MathUtils.Divide(firstValue, secondValue);
 
         // Assert
-        assertTrue(negativeValue == -positiveNumber);
+        assertEquals(cSharpQuotient, ourQuotient);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "10, 0"
+    })
+    public void Int_DivisionByZero_ThrowsArithmeticException(int dividend, int divisor){
+        // Act & Assert
+        assertThrows(ArithmeticException.class, () -> MathUtils.Divide(dividend, divisor));
+    }
+
 }
