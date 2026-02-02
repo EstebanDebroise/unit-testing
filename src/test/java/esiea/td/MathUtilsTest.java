@@ -144,5 +144,13 @@ public class MathUtilsTest{
         // Act & Assert
         assertThrows(ArithmeticException.class, () -> MathUtils.Divide(dividend, divisor));
     }
+    @ParameterizedTest
+    @CsvSource({
+        "7.5, 0.0"
+    })
+    public void Float_DivisionByZero_ThrowsArithmeticException(float dividend, float divisor){
+        // Act & Assert
+        assertThrows(ArithmeticException.class, () -> MathUtils.Divide(dividend, divisor));
+    }
 
 }
